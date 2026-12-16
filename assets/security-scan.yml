@@ -1,0 +1,91 @@
+# Static security scan on pull requests and on the default branch.
+# Copy to .github/workflows/security-scan.yml and set the CodeQL language matrix below.
+#
+# Results are uploaded to GitHub code scanning, which shows them as PR annotations and in the
+# Security tab. Code scanning is free for public repositories; private repositories need
+# GitHub Advanced Security. Pull requests from forks get a read-only token, so the upload
+# step is skipped for them and the SARIF is kept as a build artifact instead.
+
+name: security-scan
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Weekly run catches new rules and queries against unchanged code.
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-scan-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  semgrep:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Semgrep
+        # Without --error the step succeeds even with findings; code scanning decides what
+        # blocks the merge, through the repository's code scanning merge protection.
+        run: >-
+          semgrep scan
+          --config p/default
+          --config p/owasp-top-ten
+          --config p/secrets
+          --metrics off
+          --sarif --output semgrep.sarif
+
+      - name: Upload to code scanning
+        if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: semgrep.sarif
+          category: semgrep
+
+      - name: Keep SARIF
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: semgrep-sarif
+          path: semgrep.sarif
+
+  codeql:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # One entry per language in the repository. Interpreted languages need no build.
+          - language: python
+            build-mode: none
+          - language: javascript-typescript
+            build-mode: none
+          # For a compiled language add an entry such as java-kotlin with build-mode
+          # autobuild, or manual plus a build step between init and analyze.
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          queries: security-extended
+
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}
+          upload: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 'always' || 'never' }}

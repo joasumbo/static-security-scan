@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "CodeQL",
+          "organization": "GitHub",
+          "semanticVersion": "2.19.0",
+          "rules": []
+        },
+        "extensions": [
+          {
+            "name": "codeql/python-queries",
+            "semanticVersion": "1.3.0",
+            "rules": [
+              {
+                "id": "py/sql-injection",
+                "name": "py/sql-injection",
+                "shortDescription": {
+                  "text": "SQL query built from user-controlled sources"
+                },
+                "defaultConfiguration": {
+                  "enabled": true,
+                  "level": "error"
+                },
+                "properties": {
+                  "tags": [
+                    "security",
+                    "external/cwe/cwe-089"
+                  ],
+                  "kind": "path-problem",
+                  "precision": "high",
+                  "security-severity": "8.8"
+                }
+              },
+              {
+                "id": "py/command-line-injection",
+                "name": "py/command-line-injection",
+                "shortDescription": {
+                  "text": "Uncontrolled command line"
+                },
+                "defaultConfiguration": {
+                  "enabled": true,
+                  "level": "error"
+                },
+                "properties": {
+                  "tags": [
+                    "security",
+                    "external/cwe/cwe-078"
+                  ],
+                  "kind": "path-problem",
+                  "precision": "high",
+                  "security-severity": "9.8"
+                }
+              },
+              {
+                "id": "py/flask-debug",
+                "name": "py/flask-debug",
+                "shortDescription": {
+                  "text": "Flask app is run in debug mode"
+                },
+                "defaultConfiguration": {
+                  "enabled": true,
+                  "level": "error"
+                },
+                "properties": {
+                  "tags": [
+                    "security",
+                    "external/cwe/cwe-215"
+                  ],
+                  "kind": "problem",
+                  "precision": "high",
+                  "security-severity": "7.5"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "file:///home/runner/work/app/app/"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "py/sql-injection",
+          "ruleIndex": 0,
+          "rule": {
+            "id": "py/sql-injection",
+            "index": 0,
+            "toolComponent": {
+              "index": 0
+            }
+          },
+          "message": {
+            "text": "This SQL query depends on a [user-provided value](1)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app.py",
+                  "uriBaseId": "%SRCROOT%",
+                  "index": 0
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 20,
+                  "endColumn": 70
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a1b2c3d4e5f60718:1"
+          }
+        },
+        {
+          "ruleId": "py/command-line-injection",
+          "ruleIndex": 1,
+          "rule": {
+            "id": "py/command-line-injection",
+            "index": 1,
+            "toolComponent": {
+              "index": 0
+            }
+          },
+          "message": {
+            "text": "This command line depends on a [user-provided value](1)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app.py",
+                  "uriBaseId": "%SRCROOT%",
+                  "index": 0
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 35,
+                  "endColumn": 52
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "py/flask-debug",
+          "ruleIndex": 2,
+          "rule": {
+            "id": "py/flask-debug",
+            "index": 2,
+            "toolComponent": {
+              "index": 0
+            }
+          },
+          "message": {
+            "text": "A Flask app appears to be run in debug mode."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/server%20main.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40
+                }
+              }
+            }
+          ],
+          "suppressions": [
+            {
+              "kind": "inSource",
+              "status": "accepted",
+              "justification": "local dev entry point only"
+            }
+          ]
+        },
+        {
+          "ruleId": "py/command-line-injection",
+          "ruleIndex": 1,
+          "rule": {
+            "id": "py/command-line-injection",
+            "index": 1,
+            "toolComponent": {
+              "index": 0
+            }
+          },
+          "message": {
+            "text": "Duplicate path to the same sink."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 35
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

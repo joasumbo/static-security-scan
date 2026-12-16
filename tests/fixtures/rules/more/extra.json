@@ -1,0 +1,22 @@
+{
+  "rules": [
+    {
+      "id": "javascript.lang.eval",
+      "languages": [
+        "javascript"
+      ],
+      "severity": "ERROR",
+      "message": "duplicate",
+      "pattern": "eval($X)"
+    },
+    {
+      "id": "go.lang.exec",
+      "languages": [
+        "go"
+      ],
+      "severity": "ERROR",
+      "message": "m",
+      "pattern": "exec.Command($X)"
+    }
+  ]
+}

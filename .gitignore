@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+*.sarif
+!tests/fixtures/*.sarif
+security-report.md
+codeql-db/

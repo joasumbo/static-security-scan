@@ -1,0 +1,85 @@
+{
+  "rules": [
+    {
+      "id": "js.regex-secret",
+      "languages": [
+        "regex"
+      ],
+      "severity": "ERROR",
+      "message": "m",
+      "patterns": [
+        {
+          "pattern-regex": "AKIA[0-9A-Z]{16}"
+        }
+      ]
+    },
+    {
+      "id": "javascript.express.sqli",
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "severity": "ERROR",
+      "message": "m",
+      "mode": "taint",
+      "pattern-sources": [
+        {
+          "patterns": [
+            {
+              "pattern": "$REQ.query"
+            }
+          ]
+        }
+      ],
+      "pattern-sinks": [
+        {
+          "patterns": [
+            {
+              "pattern": "$DB.query($Q)"
+            },
+            {
+              "metavariable-regex": {
+                "metavariable": "$DB",
+                "regex": "(db|conn)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "javascript.express.not-regex",
+      "languages": [
+        "javascript"
+      ],
+      "severity": "WARNING",
+      "message": "m",
+      "patterns": [
+        {
+          "pattern": "res.send($X)"
+        },
+        {
+          "pattern-not-regex": "safe"
+        }
+      ]
+    },
+    {
+      "id": "javascript.lang.eval",
+      "languages": [
+        "js"
+      ],
+      "severity": "ERROR",
+      "message": "m",
+      "pattern": "eval($X)"
+    },
+    {
+      "id": "python.lang.exec",
+      "languages": [
+        "python"
+      ],
+      "severity": "ERROR",
+      "message": "m",
+      "pattern": "exec($X)"
+    }
+  ]
+}

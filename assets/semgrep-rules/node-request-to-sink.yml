@@ -1,0 +1,59 @@
+rules:
+  - id: node-request-to-sink
+    mode: taint
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      Request data reaches $SINK. Use placeholders for SQL, pass arguments to execFile or spawn
+      without a shell, resolve file paths and check they stay inside the allowed folder, and
+      check redirect targets against an allowlist.
+    metadata:
+      category: security
+      cwe:
+        - "CWE-89: SQL Injection"
+        - "CWE-78: OS Command Injection"
+        - "CWE-22: Path Traversal"
+        - "CWE-601: Open Redirect"
+        - "CWE-95: Eval Injection"
+    pattern-sources:
+      - pattern: $REQ.query
+      - pattern: $REQ.params
+      - pattern: $REQ.body
+      - pattern: $REQ.cookies
+      - pattern: $REQ.headers
+    pattern-sanitizers:
+      - pattern: parseInt(...)
+      - pattern: Number(...)
+    pattern-sinks:
+      # SQL: only the query text is a sink; values passed as parameters are safe.
+      - patterns:
+          - pattern-either:
+              - pattern: $DB.query($SQL, ...)
+              - pattern: $DB.execute($SQL, ...)
+              - pattern: $DB.raw($SQL, ...)
+          - focus-metavariable: $SQL
+          - metavariable-pattern:
+              metavariable: $SQL
+              patterns:
+                - pattern-not: |
+                    "..."
+      - patterns:
+          - pattern-either:
+              - pattern: $RES.sendFile($P, ...)
+              - pattern: $RES.download($P, ...)
+              - pattern: $FS.readFile($P, ...)
+              - pattern: $FS.readFileSync($P, ...)
+              - pattern: $FS.createReadStream($P, ...)
+              - pattern: $FS.writeFile($P, ...)
+              - pattern: $FS.writeFileSync($P, ...)
+              - pattern: $FS.unlink($P, ...)
+              - pattern: $RES.redirect($P)
+              - pattern: $RES.redirect($STATUS, $P)
+              - pattern: $RES.location($P)
+              - pattern: $CP.exec($P, ...)
+              - pattern: $CP.execSync($P, ...)
+              - pattern: exec($P, ...)
+              - pattern: execSync($P, ...)
+              - pattern: eval($P)
+              - pattern: new Function(..., $P)
+          - focus-metavariable: $P

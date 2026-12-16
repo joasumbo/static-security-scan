@@ -1,0 +1,128 @@
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Semgrep OSS",
+          "rules": [
+            {
+              "id": "C.Users.alice.AppData.Local.Temp.packs.javascript.express.security.audit.express-open-redirect.express-open-redirect",
+              "name": "C.Users.alice.AppData.Local.Temp.packs.javascript.express.security.audit.express-open-redirect.express-open-redirect",
+              "helpUri": "https://semgrep.dev/r/javascript.express.security.audit.express-open-redirect.express-open-redirect",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "shortDescription": {
+                "text": "Semgrep Finding: C.Users.alice.AppData.Local.Temp.packs.javascript.express.security.audit.express-open-redirect.express-open-redirect"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-601: URL Redirection to Untrusted Site ('Open Redirect')",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "home.alice.work.app.semgrep-rules.node-request-to-sink",
+              "name": "home.alice.work.app.semgrep-rules.node-request-to-sink",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "shortDescription": {
+                "text": "Semgrep Finding: home.alice.work.app.semgrep-rules.node-request-to-sink"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-89: SQL Injection",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "semgrep-rules.raw-sql-helper",
+              "name": "semgrep-rules.raw-sql-helper",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "shortDescription": {
+                "text": "Semgrep Finding: semgrep-rules.raw-sql-helper"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-89: SQL Injection",
+                  "security"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "C.Users.alice.AppData.Local.Temp.packs.javascript.express.security.audit.express-open-redirect.express-open-redirect",
+          "message": {
+            "text": "The application redirects to a URL specified by user-supplied input."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "home.alice.work.app.semgrep-rules.node-request-to-sink",
+          "message": {
+            "text": ""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/products.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "semgrep-rules.raw-sql-helper",
+          "message": {
+            "text": "db.run() executes the string as is."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/db.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

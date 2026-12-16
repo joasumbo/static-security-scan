@@ -1,0 +1,11 @@
+rules:
+  - id: yaml.regex-rule
+    languages: [generic]
+    severity: WARNING
+    message: m
+    pattern-regex: "password\\s*="
+  - id: yaml.structural-rule
+    languages: [python]
+    severity: ERROR
+    message: m
+    pattern: os.system($X)
